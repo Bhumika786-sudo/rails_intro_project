@@ -1,0 +1,68 @@
+<div class="container my-5">
+  <h1 class="display-4">🚌 Winnipeg Transit Routes</h1>
+  <p class="lead">Browse bus routes and stops across the city</p>
+  
+  <!-- Statistics -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card text-center bg-primary text-white">
+        <div class="card-body">
+          <h2><%= TransitRoute.count %></h2>
+          <p class="mb-0">Transit Routes</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center bg-success text-white">
+        <div class="card-body">
+          <h2><%= TransitStop.count %></h2>
+          <p class="mb-0">Bus Stops</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center bg-info text-white">
+        <div class="card-body">
+          <h2><%= (TransitStop.count.to_f / TransitRoute.count).round(1) %></h2>
+          <p class="mb-0">Avg Stops per Route</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Routes Grid -->
+  <div class="row">
+    <% @transit_routes.each do |route| %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Route <%= route.route_number %></h4>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title"><%= route.name %></h5>
+            <p class="card-text">
+              <strong>Type:</strong> 
+              <% if route.route_type == "Express" %>
+                <span class="badge bg-danger"><%= route.route_type %></span>
+              <% elsif route.route_type == "Rapid Transit" %>
+                <span class="badge bg-success"><%= route.route_type %></span>
+              <% else %>
+                <span class="badge bg-secondary"><%= route.route_type %></span>
+              <% end %>
+              <br>
+              <strong>Coverage:</strong> <%= route.coverage_area %><br>
+              <strong>Stops:</strong> <%= route.transit_stops.count %> stops
+            </p>
+          </div>
+          <div class="card-footer">
+            <%= link_to "View Route Details", transit_route_path(route), class: "btn btn-primary w-100" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  
+  <div class="mt-4">
+    <%= paginate @transit_routes %>
+  </div>
+</div>

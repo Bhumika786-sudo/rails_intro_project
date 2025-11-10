@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  route_number: MyString
+  name: MyString
+  route_type: MyString
+  coverage_area: MyString
+
+two:
+  route_number: MyString
+  name: MyString
+  route_type: MyString
+  coverage_area: MyString

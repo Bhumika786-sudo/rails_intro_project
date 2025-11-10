@@ -1,0 +1,112 @@
+<div class="container my-5">
+  <h1 class="display-4">About Winnipeg Service Tracker</h1>
+  <p class="lead">A comprehensive platform for tracking city services and transit in Winnipeg.</p>
+  
+  <hr class="my-4">
+  
+  <h2>📊 Data Sources</h2>
+  <div class="row mt-4">
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">🚨 311 Service Requests</h5>
+          <p class="card-text">
+            Winnipeg's Open Data portal provides information on citizen service requests including pothole repairs, 
+            snow clearing, tree maintenance, and by-law complaints. This data helps track response times and service 
+            quality across different wards.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">🚌 Winnipeg Transit API</h5>
+          <p class="card-text">
+            Real-time transit data from Winnipeg Transit's public API. Includes bus routes, stop locations, 
+            schedules, and coverage areas. Helps citizens plan their journeys and understand transit accessibility 
+            throughout the city.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">💬 Citizen Feedback</h5>
+          <p class="card-text">
+            Generated feedback data using the Faker gem to simulate citizen ratings and comments on service requests. 
+            This demonstrates how a community feedback system could work in practice.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <h2 class="mt-5">🗄️ Database Structure</h2>
+  <p>Our application uses four interconnected tables:</p>
+  
+  <div class="row mt-3">
+    <div class="col-md-6">
+      <ul class="list-group">
+        <li class="list-group-item">
+          <strong>Service Requests:</strong> 311 citizen reports and their status
+        </li>
+        <li class="list-group-item">
+          <strong>Feedbacks:</strong> Citizen ratings and comments (one-to-many with Service Requests)
+        </li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <ul class="list-group">
+        <li class="list-group-item">
+          <strong>Transit Routes:</strong> Bus route information and coverage
+        </li>
+        <li class="list-group-item">
+          <strong>Transit Stops:</strong> Bus stop locations and coordinates (one-to-many with Transit Routes)
+        </li>
+      </ul>
+    </div>
+  </div>
+  
+  <h2 class="mt-5">📈 Statistics</h2>
+  <div class="row mt-3">
+    <div class="col-md-3">
+      <div class="card text-center bg-light">
+        <div class="card-body">
+          <h3 class="card-title"><%= ServiceRequest.count %></h3>
+          <p class="card-text">Service Requests</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center bg-light">
+        <div class="card-body">
+          <h3 class="card-title"><%= TransitRoute.count %></h3>
+          <p class="card-text">Transit Routes</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center bg-light">
+        <div class="card-body">
+          <h3 class="card-title"><%= TransitStop.count %></h3>
+          <p class="card-text">Transit Stops</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center bg-light">
+        <div class="card-body">
+          <h3 class="card-title"><%= Feedback.count %></h3>
+          <p class="card-text">Feedback Entries</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <%= link_to "View Service Requests", service_requests_path, class: "btn btn-primary btn-lg mt-4" %>
+  <%= link_to "View Transit Routes", transit_routes_path, class: "btn btn-success btn-lg mt-4 ms-2" %>
+</div>
